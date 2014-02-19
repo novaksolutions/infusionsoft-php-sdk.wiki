@@ -1,13 +1,13 @@
-= An easy to use PHP Infusionsoft SDK
+# An easy to use PHP Infusionsoft SDK
 
 This project is production quality. It is being used in dozens of production applications.
 
-== Requirements
+## Requirements
 This SDK is designed to run on PHP 5.1 or greater.
 
-= Documentation
+# Documentation
 
-== Installation
+## Installation
 Copy the Infusionsoft directory to your project.
 
 Copy the `config.sample.php` file to `config.php` and put in your Infusionsoft app hostname and api key.
@@ -18,9 +18,9 @@ Add any custom fields you are going to use via the API by adding a line to your 
 Infusionsoft_Contact::addCustomField('_LeadScore');
 ```
 
-== Examples
+## Examples
 
-=== Create a new Contact
+### Create a new Contact
 ```php
 include('Infusionsoft/infusionsoft.php');
 $contact = new Infusionsoft_Contact();
@@ -29,7 +29,7 @@ $contact->LastName = 'Doe';
 $contact->save();
 ```
 
-=== Load a Contact By Id and Change His Name
+### Load a Contact By Id and Change His Name
 ```php
 include('Infusionsoft/infusionsoft.php');
 $contact = new Infusionsoft_Contact($id);
@@ -38,7 +38,7 @@ $contact->LastName = 'Walton';
 $contact->save();
 ```
 
-=== Increment A CustomField called _LeadScore
+### Increment A CustomField called _LeadScore
 ```php
 <form>
 	ContactId: <input type="text" name="ContactId" value="<?php if(isset($_REQUEST['ContactId'])) echo $_REQUEST['ContactId']; ?>" />
@@ -55,7 +55,7 @@ if(isset($_REQUEST['ContactId'])){
 }
 ```
 
-=== Add a value to a CustomField Dropdown
+### Add a value to a CustomField Dropdown
 ```php
 $customField = Infusionsoft_CustomFieldService::getCustomField(new Infusionsoft_Contact(), '_LeadScore');
 
@@ -63,13 +63,29 @@ $customField->addValue('New DropDown Option');
 $customField->save();
 ```
 
-=== Query for some data
+### Query for some data
+To search a table for records, you'll need to use `Infusionsoft_DataService::query()`, or `DataService::findByField()` (not recommended due to performance issues).
+
+For example, if you wanted to pull the first 1,000 order items for a specific order you could do this:
+```php
+// The ID for the specific order. This is passed as $_GET['orderId'] to
+// shopping cart and order form thank you pages.
+$orderId = 123;
+
+$orderItems = Infusionsoft_DataService::query(new Infusionsoft_OrderItem(), array('OrderId' => $orderId));
+
+foreach($orderItems as $orderItem) {
+    // Each $orderItem will be an Infusionsoft_OrderItem object
+}
+```
+
+Or to get a specific contact record:
 ```php
 $contacts = Infusionsoft_DataService::query(new Infusionsoft_Contact(), array('Id' => 2));
 $contact = array_shift($contacts);
 ```
 
-=== Create an Order and add a Manual Payment
+### Create an Order and add a Manual Payment
 ```php
 $contact = new Infusionsoft_Contact();
 $contact->FirstName = 'John';
@@ -82,12 +98,12 @@ Infusionsoft_InvoiceService::addOrderItem($invoiceId, $productId, 4, 3.99, 1, 'O
 Infusionsoft_InvoiceService::addManualPayment($invoiceId, 3.99, date("Y-m-d H:i:s"), 'API', 'A Manual Payment from the API');
 ```
 
-=== Run an Action Sequence
+### Run an Action Sequence
 ```php
 Infusionsoft_ContactService::runActionSequence($contactId, $actionSetId);
 ```
 
-=== Get all Values for a Custom Field
+### Get all Values for a Custom Field
 Only certain custom field types have values.  If you try to get the list of values for a custom field that doesn't have values, you will get an exception.
 ```php
 //$customField will be an instance of an Infusionsoft_DataFormField
@@ -95,7 +111,7 @@ $customField = Infusionsoft_CustomFieldService::getCustomField(new Infusionsoft_
 $fieldValues = $customField->getValues();
 ```
 
-=== Adding a custom field value
+### Adding a custom field value
 Only certain custom field types have values.  If you try to add a value to a custom field that doesn't have values, you will get an exception.
 ```php
 //$customField will be an instance of an Infusionsoft_DataFormField
@@ -104,7 +120,7 @@ $customField->addValue('Some Value');
 $customField->save();
 ```
 
-=== Removing a custom field value
+### Removing a custom field value
 Only certain custom field types have values.  If you try to add a value to a custom field that doesn't have values, you will get an exception.
 ```php
 //$customField will be an instance of an Infusionsoft_DataFormField
@@ -113,7 +129,7 @@ $customField->removeValue('Some Value');
 $customField->save();
 ```
 
-== Saved Searches
+### Saved Searches
 Get all Ids from a saved contact search.
 ```php
 $page = 0;
