@@ -1,4 +1,4 @@
-= An easy to use object oriented PHP Infusionsoft SDK
+= An easy to use PHP Infusionsoft SDK
 
 This project is production quality. It is being used in dozens of production applications.
 
