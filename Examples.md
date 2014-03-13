@@ -146,7 +146,7 @@ var_dump($all_ids);
 Upload `/www/picture.jpg` to your filebox.
 ```php
 $filename = '/www/picture.jpg';
-$data = base64_encode(fread(fopen($filename, "r"), filesize($filename)));
+$data = base64_encode(file_get_contents($filename));
 
 Infusionsoft_FileService::uploadFile(null, 'mysqltuner.pl', $data);
 ```
@@ -154,7 +154,7 @@ Infusionsoft_FileService::uploadFile(null, 'mysqltuner.pl', $data);
 To upload a file to a specific contact's filebox, specify the contact ID (in this example, 8):
 ```php
 $filename = '/www/picture.jpg';
-$data = base64_encode(fread(fopen($filename, "r"), filesize($filename)));
+$data = base64_encode(file_get_contents($filename));
 
 Infusionsoft_FileService::uploadFile(8, 'mysqltuner.pl', $data);
 ```
