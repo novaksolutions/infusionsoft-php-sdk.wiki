@@ -98,7 +98,9 @@ Infusionsoft_InvoiceService::addOrderItem($invoiceId, $productId, 4, 3.99, 1, 'O
 Infusionsoft_InvoiceService::addManualPayment($invoiceId, 3.99, date("Y-m-d H:i:s"), 'API', 'A Manual Payment from the API');
 ```
 
-### Creating a Credit Card
+### Creating a Subscription (aka: Recurring Order) and charging it to a Credit Card
+First, create a credit card 
+```php
 $creditCard = new Infusionsoft_CreditCard();
 $creditCard->ContactId = $contact->Id;
 $creditCard->BillName = $contact->FirstName . ' ' . $contact->LastName;
@@ -109,9 +111,10 @@ $creditCard->CVV2 = 197;
 $creditCard->CardType = 'Visa';
 $creditCard->Status = 3; //0: Unknown, 1: Invalid, 2: Deleted, 3: Valid/Good, 4: Inactive
 $creditCard->save();
-...
+```
 
-### Creating a Subscription Plan
+Second, create the Subscription Plan
+```php
 $subscriptionPlan = new Infusionsoft_SubscriptionPlan();
 $subscriptionPlan->ProductId = 5;
 $subscriptionPlan->Cycle = 3;
@@ -120,17 +123,21 @@ $subscriptionPlan->Prorate = 0;
 $subscriptionPlan->Active = 1;
 $subscriptionPlan->PlanPrice = 499.99;
 $subscriptionPlan->save();
-...
+```
 
-### Creating an instance of a Subscription Plan, an Invoice, and charging a Credit Card
-//addRecurringOrder($contactId, $allowDuplicate, $cProgramId, $qty, $price, $allowTax, $merchantAccountId, $creditCardId, $affiliateId, $daysTillCharge, Infusionsoft_App $app = null)
-        
+Third, use addRecurringOrder to create an instance of the Subscription Plan
+
+(The fields for addReccuringOrder($contactId, $allowDuplicate, $cProgramId, $qty, $price, $allowTax, $merchantAccountId, $creditCardId, $affiliateId, $daysTillCharge, Infusionsoft_App $app = null))
+```php
 $subscriptionId = Infusionsoft_InvoiceService::addRecurringOrder($contact->Id, false, $subscriptionPlan->Id, 1, 19.99, false, 3, $creditCard->Id, 0, 0);
 
+// Create an invoice for the recurring order.
 $invoiceId = Infusionsoft_InvoiceService::createInvoiceForRecurring($subscriptionId);
 
+// Charge the invoice 
+// chargeInvoice($invoiceId, $notes, $creditCardId, $merchantAccountId, $bypassCommissions, Infusionsoft_App $app = null)
 $charge = Infusionsoft_InvoiceService::chargeInvoice($invoiceId, 'Test payment', $creditCard->Id, 3, false);
-...
+```
 
 ### Run an Action Sequence
 ```php
