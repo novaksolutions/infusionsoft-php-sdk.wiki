@@ -209,3 +209,14 @@ $data = base64_encode(file_get_contents($filename));
 
 Infusionsoft_FileService::uploadFile(8, 'picture.jpg', $data);
 ```
+
+### Add a tag to a contact
+The Infusionsoft API uses the term groups instead of tags. Use the ContactService to add a tag to an existing contact:
+
+```php
+$contactID = 40; // A valid ID for an existing contact
+$groupID = 119; // A valid ID for an existing tag
+
+$cs = new Infusionsoft_ContactService();
+$cs->addToGroup($contactID, $groupID);
+```
