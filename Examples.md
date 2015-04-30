@@ -217,6 +217,27 @@ The Infusionsoft API uses the term groups instead of tags. Use the ContactServic
 $contactID = 40; // A valid ID for an existing contact
 $groupID = 119; // A valid ID for an existing tag
 
-$cs = new Infusionsoft_ContactService();
-$cs->addToGroup($contactID, $groupID);
+Infusionsoft_ContactService::addToGroup($contactID, $groupID);
+```
+### Multi App Support
+Most of the methods in the sdk take an $app object as the final parameter, you can pass in which app you want to use to get things.
+
+WARNING: To use custom fields and multiapps, both apps either have to have identical custom fields, or you have to manually add and remove custom fields from objects before fetching or saving.  MultiApp support is kind of a fringe benefit, so I wouldn't hold my breath for a fix for this.
+
+```php
+$app1 = new Infusionsoft_App('ii130.infusionsoft.com', 'key');
+$app2 = new Infusionsoft_App('jd567.infusionsoft.com', 'key');
+
+$contactsFromApp1 = Infusionsoft_DataService::query(new Infusionsoft_Contact(), array(...), 1000, 0, false,  $app1);
+
+$contactsFromApp2 = Infusionsoft_DataService::query(new Infusionsoft_Contact(), array(...), 1000, 0, false,  $app2);
+
+$contactFromApp1 = array_shift($contactsFromApp1);
+$contactFromApp1->Phone1 = '555-555-5555';
+
+$contactFromApp2 = array_shift($contactsFromApp2);
+$contactFromApp1->Email = 'bob@bob.com';
+//Objects automatically keep track of what app they are from, so when you save them, it goes to the right app.
+$contactFromApp1->save();
+$contactFromApp2->save();
 ```
