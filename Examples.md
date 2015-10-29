@@ -40,6 +40,21 @@ $opportunity->OpportunityNotes = 'I saw a sign next to the road that said "Real 
 $opportunity->save();
 ```
 
+### Create A Contact Note
+```php
+// Lookup sales person in InfusionSoft by his email so we can use his ID later.
+$infusionSoftUserSearch = Infusionsoft_DataService::query( new Infusionsoft_User(), array( 'Email' => 'salesagent@mycomp.com' ) );
+$infusionSoftUser = array_shift( $infusionSoftUserSearch );
+
+$contactAction = new Infusionsoft_ContactAction();
+$contactAction->ContactId = $contact->Id;
+$contactAction->UserID = $infusionSoftUser->Id;
+$contactAction->CompletionDate = date('Ymj\TG:i:s');
+$contactAction->ActionDescription = 'My Note Title';
+$contactAction->CreationNotes = 'My Note Description';
+$contactAction->save();
+```
+
 ### Load a Contact By Id and Change His Name
 ```php
 include('Infusionsoft/infusionsoft.php');
