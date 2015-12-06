@@ -36,7 +36,7 @@ include('Infusionsoft/infusionsoft.php');
 $opportunity = new Infusionsoft_Lead();
 $opportunity->ContactID = $contact->Id;
 $opportunity->OpportunityTitle = 'A Sweet Chance to make Millions of Dollars!';
-$opportunity->OpportunityNotes = 'I saw a sign next to the road that said "Real Estate Apprentice Wanted";
+$opportunity->OpportunityNotes = 'I saw a sign next to the road that said "Real Estate Apprentice Wanted"';
 $opportunity->save();
 ```
 
