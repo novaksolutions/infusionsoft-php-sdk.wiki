@@ -258,8 +258,7 @@ $contactFromApp2->save();
 ```
 
 ###LinkedContactTypes
-```
-<?php
+```php
 include('../infusionsoft.php');
 
 $linkedContactTypes = Infusionsoft_DataService::query(new Infusionsoft_LinkedContactType(), array('Id' => '%'));
