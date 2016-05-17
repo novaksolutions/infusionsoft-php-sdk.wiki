@@ -256,3 +256,13 @@ $contactFromApp1->Email = 'bob@bob.com';
 $contactFromApp1->save();
 $contactFromApp2->save();
 ```
+
+###LinkedContactTypes
+```
+<?php
+include('../infusionsoft.php');
+
+$linkedContactTypes = Infusionsoft_DataService::query(new Infusionsoft_LinkedContactType(), array('Id' => '%'));
+
+var_dump($linkedContactTypes);
+```
